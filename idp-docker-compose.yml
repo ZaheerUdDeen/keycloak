@@ -1,0 +1,23 @@
+version: '3.9'
+services:
+  keycloak:
+    container_name: GRID-IDP
+    image: registry.globalrescue.com:4567/gr/grid2/keycloak/idp:dev
+    hostname: grid2dev-idp.globalrescue.com
+    environment:
+        DB_VENDOR: MYSQL
+        DB_ADDR: '10.22.2.253'
+        DB_DATABASE: keycloak
+        DB_USER: key
+        DB_PASSWORD: GR911m31!
+    logging:
+      driver: gelf
+      options:
+        gelf-address: "udp://10.20.1.20:5001"
+        tag: "DEVPOD"
+    networks:
+      route-22:
+        ipv4_address: '10.22.2.13'
+networks:
+  route-22:
+    external: yes
