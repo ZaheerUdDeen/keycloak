@@ -13,7 +13,7 @@ services:
     logging:
       driver: gelf
       options:
-        gelf-address: "udp://10.20.1.20:5002
+        gelf-address: "udp://10.20.1.20:5002"
         tag: "QAPOD"
     networks:
       route-22:
