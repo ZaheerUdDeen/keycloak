@@ -5,26 +5,26 @@ stages:
 build:
     stage: build
     tags:
-        - shell
+        - qa2-runner
     only:
         refs:
-            - dev2
+            - qa2
             
     script: 
         - |
-            sudo docker build -t registry.globalrescue.com:4567/gr/grid2/keycloak/idp:dev .
-            sudo docker push registry.globalrescue.com:4567/gr/grid2/keycloak/idp:dev
+            sudo docker build -t registry.globalrescue.com:4567/gr/grid2/keycloak/idp:qa .
+            sudo docker push registry.globalrescue.com:4567/gr/grid2/keycloak/idp:qa
 
 deploy:
     stage: deploy
     when: on_success
     tags:
-        - shell
+        - qa2-runner
     only:
         refs:
-            - dev2
+            - qa2
             
     script: 
         - | 
-            ssh power@10.22.2.252 docker pull registry.globalrescue.com:4567/gr/grid2/keycloak/idp:dev
-            ssh power@10.22.2.252 docker-compose -f ~power/data/keycloak/idp-docker-compose.yml up -d
+            ssh power@10.22.3.252 docker pull registry.globalrescue.com:4567/gr/grid2/keycloak/idp:qa
+            ssh power@10.22.3.252 docker-compose -f ~power/data/keycloak/idp-docker-compose.yml up -d
