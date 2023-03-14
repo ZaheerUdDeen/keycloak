@@ -8,7 +8,7 @@ build:
         - shell
     only:
         refs:
-            - dev
+            - dev2
             
     script: 
         - |
@@ -22,7 +22,7 @@ deploy:
         - shell
     only:
         refs:
-            - dev
+            - dev2
             
     script: 
         - | 
