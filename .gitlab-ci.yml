@@ -1,9 +1,11 @@
 stages: 
-    - build
-    - deploy
+    - build-dev
+    - build-prod
+    - deploy-dev
+    - deploy-prod
       
-build:
-    stage: build
+build-dev:
+    stage: build-dev
     tags:
         - shell
     only:
@@ -15,8 +17,22 @@ build:
             sudo docker build -t registry.globalrescue.com:4567/gr/grid2/keycloak/idp:dev .
             sudo docker push registry.globalrescue.com:4567/gr/grid2/keycloak/idp:dev
 
-deploy:
-    stage: deploy
+build-prod:
+    stage: build-prod
+    tags:
+        - shell
+    only:
+        refs:
+            - master
+            
+    script: 
+        - |
+            sudo docker build -t prod-keycloak .
+            sudo docker tag prod-keycloak:latest 687144405948.dkr.ecr.us-east-1.amazonaws.com/prod-keycloak:latest
+            sudo docker push 687144405948.dkr.ecr.us-east-1.amazonaws.com/prod-keycloak:latest
+
+deploy-dev:
+    stage: deploy-dev
     when: on_success
     tags:
         - shell
