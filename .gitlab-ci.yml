@@ -20,7 +20,7 @@ build-dev:
 build-prod:
     stage: build-prod
     tags:
-        - shell
+        - stg,aws
     only:
         refs:
             - master
