@@ -27,6 +27,8 @@ build-prod:
             
     script: 
         - |
+            pwd="$(aws ecr get-login-password --region us-east-1)"
+            sudo docker login -u AWS --password "$pwd" https://687144405948.dkr.ecr.us-east-1.amazonaws.com
             sudo docker build -t prod-keycloak .
             sudo docker tag prod-keycloak:latest 687144405948.dkr.ecr.us-east-1.amazonaws.com/prod-keycloak:latest
             sudo docker push 687144405948.dkr.ecr.us-east-1.amazonaws.com/prod-keycloak:latest
