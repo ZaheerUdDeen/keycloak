@@ -48,7 +48,7 @@ deploy-dev:
             ssh power@10.22.2.252 docker-compose -f ~power/data/keycloak/idp-docker-compose.yml up -d
 
 deploy-prod:
-    stage: deploy
+    stage: deploy-prod
     needs: ["build-prod"]
     when: on_success
     tags:
