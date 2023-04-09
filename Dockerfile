@@ -7,4 +7,5 @@ RUN yum clean all && rm -rf /var/tmp/ /tmp/* /var/cache/yum/*
 ENV JAVA_HOME=/usr/lib/jvm/jre-openjdk
 ADD files/keycloak.conf /opt/keycloak/conf/keycloak.conf
 ADD files/providers/ /opt/keycloak/providers/
-ENTRYPOINT ["/opt/keycloak/bin/kc.sh", "start-dev", "--http-port=8180"]
+ENTRYPOINT ["/opt/keycloak/bin/kc.sh", "start-dev", "--http-port=8086"]
+EXPOSE 8086
