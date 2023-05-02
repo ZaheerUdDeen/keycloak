@@ -5,7 +5,7 @@ stages:
 build:
     stage: build
     tags:
-        - shell
+        - dev-ci
     only:
         refs:
             - dev2
@@ -19,7 +19,7 @@ deploy:
     stage: deploy
     when: on_success
     tags:
-        - shell
+        - dev-ci
     only:
         refs:
             - dev2
