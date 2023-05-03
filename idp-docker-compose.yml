@@ -8,8 +8,8 @@ services:
         DB_VENDOR: MYSQL
         DB_ADDR: '10.22.3.253'
         DB_DATABASE: keycloak
-        DB_USER: key
-        DB_PASSWORD: GR911m31!
+        DB_USER: gr
+        DB_PASSWORD: gr
     logging:
       driver: gelf
       options:
