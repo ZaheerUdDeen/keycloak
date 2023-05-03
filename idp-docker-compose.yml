@@ -10,14 +10,9 @@ services:
         DB_DATABASE: keycloak
         DB_USER: gr
         DB_PASSWORD: gr
-    logging:
-      driver: gelf
-      options:
-        gelf-address: "udp://10.20.1.20:5001"
-        tag: "DEVPOD"
     networks:
       route-22:
-        ipv4_address: '10.22.2.13'
+        ipv4_address: '10.22.2.10'
 networks:
   route-22:
     external: yes
