@@ -5,7 +5,7 @@ stages:
 build:
     stage: build
     tags:
-        - qa2-runner
+        - qa-ci
     only:
         refs:
             - qa2
@@ -19,7 +19,7 @@ deploy:
     stage: deploy
     when: on_success
     tags:
-        - qa2-runner
+        - qa-ci
     only:
         refs:
             - qa2
