@@ -26,5 +26,5 @@ deploy:
             
     script: 
         - | 
-            ssh power@10.22.2.252 docker pull registry.globalrescue.com:4567/gr/grid2/keycloak/idp:dev
-            ssh power@10.22.2.252 docker-compose -f ~power/data/keycloak/idp-docker-compose.yml up -d
+            ssh root@10.22.2.252 docker pull registry.globalrescue.com:4567/gr/grid2/keycloak/idp:dev
+            ssh root@10.22.2.252 docker-compose -f ~root/data/keycloak/idp-docker-compose.yml up -d
