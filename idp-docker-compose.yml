@@ -4,6 +4,8 @@ services:
     container_name: GRID-IDP
     image: registry.globalrescue.com:4567/gr/grid2/keycloak/idp:dev
     hostname: grid2dev-idp.globalrescue.com
+    env_files:
+       - /root/data/.env
     environment:
         DB_VENDOR: MYSQL
         DB_ADDR: '10.22.2.253'
