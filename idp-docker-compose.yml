@@ -4,6 +4,8 @@ services:
     container_name: GRID-IDP
     image: registry.globalrescue.com:4567/gr/grid2/keycloak/idp:dev
     hostname: grid2dev-idp.globalrescue.com
+    environment:
+      - TZ=UTC
     env_file:
        - /root/data/.env
     environment:
