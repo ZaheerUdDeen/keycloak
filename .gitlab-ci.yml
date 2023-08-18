@@ -8,12 +8,12 @@ build:
         - qa-ci
     only:
         refs:
-            - qa2
+            - qa-auto
             
     script: 
         - |
-            sudo docker build -t registry.globalrescue.com:4567/gr/grid2/keycloak/idp:qa .
-            sudo docker push registry.globalrescue.com:4567/gr/grid2/keycloak/idp:qa
+            sudo docker build -t registry.globalrescue.com:4567/gr/grid2/keycloak/idp:qa-auto .
+            sudo docker push registry.globalrescue.com:4567/gr/grid2/keycloak/idp:qa-auto
 
 deploy:
     stage: deploy
@@ -22,9 +22,9 @@ deploy:
         - qa-ci
     only:
         refs:
-            - qa2
+            - qa-auto
             
     script: 
         - | 
-            ssh root@10.22.3.252 docker pull registry.globalrescue.com:4567/gr/grid2/keycloak/idp:qa
-            ssh root@10.22.3.252 docker-compose -f ~root/data/keycloak/idp-docker-compose.yml up -d
+            ssh root@10.22.3.251 docker pull registry.globalrescue.com:4567/gr/grid2/keycloak/idp:qa-auto
+            ssh root@10.22.3.251 docker-compose -f ~root/data/keycloak/idp-docker-compose.yml up -d
