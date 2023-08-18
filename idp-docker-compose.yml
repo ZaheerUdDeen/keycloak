@@ -2,22 +2,17 @@ version: '3.9'
 services:
   keycloak:
     container_name: GRID-IDP
-    image: registry.globalrescue.com:4567/gr/grid2/keycloak/idp:qa
-    hostname: grid2qa-idp.globalrescue.com
+    image: registry.globalrescue.com:4567/gr/grid2/keycloak/idp:qa-auto
+    hostname: qa2auto-idp.globalrescue.com
     environment:
         DB_VENDOR: MYSQL
-        DB_ADDR: '10.22.3.253'
+        DB_ADDR: '10.22.3.250'
         DB_DATABASE: keycloak
         DB_USER: gr
         DB_PASSWORD: gr
-    logging:
-      driver: gelf
-      options:
-        gelf-address: "udp://10.20.1.20:5002"
-        tag: "QAPOD"
     networks:
       route-22:
-        ipv4_address: '10.22.3.10'
+        ipv4_address: '10.22.3.60'
 networks:
   route-22:
     external: yes
