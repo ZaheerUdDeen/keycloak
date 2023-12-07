@@ -1,3 +1,7 @@
+stages:
+  - build-prod
+  - deploy-prod
+
 build-prod:
     stage: build-prod
     tags:
