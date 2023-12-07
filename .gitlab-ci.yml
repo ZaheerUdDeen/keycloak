@@ -1,30 +1,29 @@
-stages: 
-    - build
-    - deploy
-      
-build:
-    stage: build
+build-prod:
+    stage: build-prod
     tags:
-        - qa-ci
+        - stg,aws
     only:
         refs:
-            - qa-auto
+            - prod
             
     script: 
         - |
-            sudo docker build -t registry.globalrescue.com:4567/gr/grid2/keycloak/idp:qa-auto .
-            sudo docker push registry.globalrescue.com:4567/gr/grid2/keycloak/idp:qa-auto
+            pwd="$(aws ecr get-login-password --region us-east-1)"
+            sudo docker login -u AWS --password "$pwd" https://687144405948.dkr.ecr.us-east-1.amazonaws.com
+            sudo docker build -t prod-keycloak .
+            sudo docker tag prod-keycloak:latest 687144405948.dkr.ecr.us-east-1.amazonaws.com/prod-keycloak:latest
+            sudo docker push 687144405948.dkr.ecr.us-east-1.amazonaws.com/prod-keycloak:latest
 
-deploy:
-    stage: deploy
+deploy-prod:
+    stage: deploy-prod
+    needs: ["build-prod"]
     when: on_success
     tags:
-        - qa-ci
+        - stg,aws
     only:
         refs:
-            - qa-auto
+            - master
             
     script: 
         - | 
-            ssh root@10.22.3.251 docker pull registry.globalrescue.com:4567/gr/grid2/keycloak/idp:qa-auto
-            ssh root@10.22.3.251 docker-compose -f ~root/data/keycloak/idp-docker-compose.yml up -d
+            aws ecs update-service --force-new-deployment --service GRID2-keycloak --cluster GRID2-PROD
