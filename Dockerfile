@@ -9,4 +9,4 @@ RUN dnf clean all && rm -rf /var/tmp/ /tmp/* /var/cache/dnf/*
 ENV JAVA_HOME=/usr/lib/jvm/jre-openjdk
 ADD files/keycloak.conf /opt/keycloak/conf/keycloak.conf
 ADD files/providers/ /opt/keycloak/providers/
-ENTRYPOINT ["/opt/keycloak/bin/kc.sh", "start", "--https-port=8180"]
+ENTRYPOINT ["/opt/keycloak/bin/kc.sh", "start-dev", "--https-port=8443"]
