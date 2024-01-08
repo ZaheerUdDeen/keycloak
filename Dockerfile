@@ -1,8 +1,8 @@
 FROM quay.io/centos/centos:stream9
 
-RUN dnf update -y && dnf install java-17-openjdk-devel telnet net-tools vim mysql bash wget  -y && \
-wget https://github.com/keycloak/keycloak/releases/download/23.0.0/keycloak-23.0.0.tar.gz -P /tmp && \
-tar xvf /tmp/keycloak-23.0.0.tar.gz -C /opt/ && ln -s /opt/keycloak-23.0.0/ /opt/keycloak
+RUN dnf update -y && dnf install java-11-openjdk-devel telnet net-tools vim mysql bash wget  -y && \
+wget https://github.com/keycloak/keycloak/releases/download/19.0.3/keycloak-19.0.3.tar.gz -P /tmp && \
+tar xvf /tmp/keycloak-19.0.3.tar.gz -C /opt/ && ln -s /opt/keycloak-19.0.3/ /opt/keycloak
 RUN dnf clean all && rm -rf /var/tmp/ /tmp/* /var/cache/dnf/*
 ENV JAVA_HOME=/usr/lib/jvm/jre-openjdk
 ADD files/keycloak.conf /opt/keycloak/conf/keycloak.conf
