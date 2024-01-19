@@ -1,30 +1,151 @@
-stages: 
-    - build
-    - deploy
-      
-build:
-    stage: build
+stages:
+    - build-dev
+    - deploy-dev
+    - build-qa
+    - deploy-qa
+    - build-qa-auto
+    - deploy-qa-auto
+    - build-uat
+    - deploy-uat
+    - build-beta
+    - deploy-beta
+
+build-dev:
+    stage: build-dev
     tags:
-        - qa-ci
+        - tomcat-runner
     only:
         refs:
-            - qa-auto
-            
-    script: 
+            - dev2
+
+    script:
+        - |
+            sudo docker build -t registry.globalrescue.com:4567/gr/grid2/keycloak/idp:dev .
+            sudo docker push registry.globalrescue.com:4567/gr/grid2/keycloak/idp:dev
+
+build-qa:
+    stage: build-qa
+    tags:
+        - tomcat-runner
+    only:
+        refs:
+            - qa2
+
+    script:
+        - |
+            sudo docker build -t registry.globalrescue.com:4567/gr/grid2/keycloak/idp:qa .
+            sudo docker push registry.globalrescue.com:4567/gr/grid2/keycloak/idp:qa
+
+build-qa-auto:
+    stage: build-qa-auto
+    tags:
+        - tomcat-runner
+    only:
+        refs:
+            - qa-auto2
+
+    script:
         - |
             sudo docker build -t registry.globalrescue.com:4567/gr/grid2/keycloak/idp:qa-auto .
             sudo docker push registry.globalrescue.com:4567/gr/grid2/keycloak/idp:qa-auto
 
-deploy:
-    stage: deploy
-    when: on_success
+build-uat:
+    stage: build-uat
     tags:
-        - qa-ci
+        - tomcat-runner
     only:
         refs:
-            - qa-auto
-            
-    script: 
-        - | 
+            - uat2
+
+    script:
+        - |
+            sudo docker build -t registry.globalrescue.com:4567/gr/grid2/keycloak/idp:uat .
+            sudo docker push registry.globalrescue.com:4567/gr/grid2/keycloak/idp:uat
+
+build-beta:
+    stage: build-beta
+    tags:
+        - tomcat-runner
+    only:
+        refs:
+            - beta
+
+    script:
+        - |
+            sudo docker build -t registry.globalrescue.com:4567/gr/grid2/keycloak/idp:beta .
+            sudo docker push registry.globalrescue.com:4567/gr/grid2/keycloak/idp:beta
+
+deploy-dev:
+    stage: deploy-dev
+    needs: ["build-dev"]
+    when: on_success
+    tags:
+        - tomcat-runner
+    only:
+        refs:
+            - dev2
+
+    script:
+        - |
+            ssh root@10.22.2.252 docker pull registry.globalrescue.com:4567/gr/grid2/keycloak/idp:dev
+            ssh root@10.22.2.252 docker-compose -f ~root/data/keycloak/idp-docker-compose.yml up -d
+
+deploy-qa:
+    stage: deploy-qa
+    needs: ["build-qa"]
+    when: on_success
+    tags:
+        - tomcat-runner
+    only:
+        refs:
+            - qa2
+
+    script:
+        - |
+            ssh root@10.22.3.252 docker pull registry.globalrescue.com:4567/gr/grid2/keycloak/idp:qa
+            ssh root@10.22.3.252 docker-compose -f ~root/data/keycloak/idp-docker-compose.yml up -d
+
+deploy-qa-auto:
+    stage: deploy-qa-auto
+    needs: ["build-qa-auto"]
+    when: on_success
+    tags:
+        - tomcat-runner
+    only:
+        refs:
+            - qa-auto2
+
+    script:
+        - |
             ssh root@10.22.3.251 docker pull registry.globalrescue.com:4567/gr/grid2/keycloak/idp:qa-auto
             ssh root@10.22.3.251 docker-compose -f ~root/data/keycloak/idp-docker-compose.yml up -d
+
+deploy-uat:
+    stage: deploy-uat
+    needs: ["build-uat"]
+    when: on_success
+    tags:
+        - tomcat-runner
+    only:
+        refs:
+            - uat2
+
+    script:
+        - |
+            ssh root@10.22.5.252 docker pull registry.globalrescue.com:4567/gr/grid2/keycloak/idp:uat
+            ssh root@10.22.5.252 docker-compose -f ~root/data/keycloak/idp-docker-compose.yml up -d
+
+deploy-beta:
+    stage: deploy-beta
+    needs: ["build-beta"]
+    when: on_success
+    tags:
+        - tomcat-runner
+    only:
+        refs:
+            - beta2
+
+    script:
+        - |
+            ssh root@10.22.6.252 docker pull registry.globalrescue.com:4567/gr/grid2/keycloak/idp:beta
+            ssh root@10.22.6.252 docker-compose -f ~root/data/keycloak/idp-docker-compose.yml up -d
