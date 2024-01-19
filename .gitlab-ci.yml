@@ -148,7 +148,7 @@ deploy-beta:
         - tomcat-runner
     only:
         refs:
-            - beta2
+            - beta
 
     script:
         - |
