@@ -20,6 +20,7 @@ build-dev:
 
     script:
         - |
+            sudo docker login registry.globalrescue.com:4567 -u $DOCKER_REGISTRY_USER -p $DOCKER_REGISTRY_PASSWORD
             sudo docker build -t registry.globalrescue.com:4567/gr/grid2/keycloak/idp:dev .
             sudo docker push registry.globalrescue.com:4567/gr/grid2/keycloak/idp:dev
 
@@ -33,6 +34,7 @@ build-qa:
 
     script:
         - |
+            sudo docker login registry.globalrescue.com:4567 -u $DOCKER_REGISTRY_USER -p $DOCKER_REGISTRY_PASSWORD
             sudo docker build -t registry.globalrescue.com:4567/gr/grid2/keycloak/idp:qa .
             sudo docker push registry.globalrescue.com:4567/gr/grid2/keycloak/idp:qa
 
@@ -46,6 +48,7 @@ build-qa-auto:
 
     script:
         - |
+            sudo docker login registry.globalrescue.com:4567 -u $DOCKER_REGISTRY_USER -p $DOCKER_REGISTRY_PASSWORD
             sudo docker build -t registry.globalrescue.com:4567/gr/grid2/keycloak/idp:qa-auto .
             sudo docker push registry.globalrescue.com:4567/gr/grid2/keycloak/idp:qa-auto
 
@@ -59,6 +62,7 @@ build-uat:
 
     script:
         - |
+            sudo docker login registry.globalrescue.com:4567 -u $DOCKER_REGISTRY_USER -p $DOCKER_REGISTRY_PASSWORD
             sudo docker build -t registry.globalrescue.com:4567/gr/grid2/keycloak/idp:uat .
             sudo docker push registry.globalrescue.com:4567/gr/grid2/keycloak/idp:uat
 
@@ -72,6 +76,7 @@ build-beta:
 
     script:
         - |
+            sudo docker login registry.globalrescue.com:4567 -u $DOCKER_REGISTRY_USER -p $DOCKER_REGISTRY_PASSWORD
             sudo docker build -t registry.globalrescue.com:4567/gr/grid2/keycloak/idp:beta .
             sudo docker push registry.globalrescue.com:4567/gr/grid2/keycloak/idp:beta
 
