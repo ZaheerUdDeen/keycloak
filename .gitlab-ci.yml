@@ -5,25 +5,24 @@ stages:
 build-prod:
     stage: build-prod
     tags:
-        - stg,aws
+        - grid2-prod
     only:
         refs:
             - prod
             
     script: 
         - |
-            pwd="$(aws ecr get-login-password --region us-east-1)"
-            sudo docker login -u AWS --password "$pwd" https://687144405948.dkr.ecr.us-east-1.amazonaws.com
-            sudo docker build -t prod-keycloak .
-            sudo docker tag prod-keycloak:latest 687144405948.dkr.ecr.us-east-1.amazonaws.com/prod-keycloak:latest
-            sudo docker push 687144405948.dkr.ecr.us-east-1.amazonaws.com/prod-keycloak:latest
+            aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 687144405948.dkr.ecr.us-east-1.amazonaws.com
+            docker build -t prod-keycloak .
+            docker tag prod-keycloak:latest 687144405948.dkr.ecr.us-east-1.amazonaws.com/prod-keycloak:latest
+            docker push 687144405948.dkr.ecr.us-east-1.amazonaws.com/prod-keycloak:latest
 
 deploy-prod:
     stage: deploy-prod
     needs: ["build-prod"]
     when: on_success
     tags:
-        - stg,aws
+        - grid2-prod
     only:
         refs:
             - prod
