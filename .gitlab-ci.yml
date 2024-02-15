@@ -14,6 +14,9 @@ stages:
     # BETA
     - build-beta
     - deploy-beta
+    # PROD
+    - build-prod
+    - deploy-prod
 
 build-dev:
     stage: build-dev
@@ -84,6 +87,21 @@ build-beta:
             sudo docker login registry.globalrescue.com:4567 -u $DOCKER_REGISTRY_USER -p $DOCKER_REGISTRY_PASSWORD
             sudo docker build -t registry.globalrescue.com:4567/gr/grid2/keycloak/idp:beta .
             sudo docker push registry.globalrescue.com:4567/gr/grid2/keycloak/idp:beta
+
+build-prod:
+    stage: build-prod
+    tags:
+        - grid2-prod
+    only:
+        refs:
+            - prod
+
+    script:
+        - |
+            aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 687144405948.dkr.ecr.us-east-1.amazonaws.com
+            docker build -t prod-keycloak .
+            docker tag prod-keycloak:latest 687144405948.dkr.ecr.us-east-1.amazonaws.com/prod-keycloak:latest
+            docker push 687144405948.dkr.ecr.us-east-1.amazonaws.com/prod-keycloak:latest
 
 deploy-dev:
     stage: deploy-dev
@@ -159,3 +177,17 @@ deploy-beta:
         - |
             ssh root@10.22.6.252 docker pull registry.globalrescue.com:4567/gr/grid2/keycloak/idp:beta
             ssh root@10.22.6.252 docker-compose -f ~root/data/keycloak/idp-docker-compose.yml up -d
+
+deploy-prod:
+    stage: deploy-prod
+    needs: ["build-prod"]
+    when: on_success
+    tags:
+        - grid2-prod
+    only:
+        refs:
+            - prod
+            
+    script: 
+        - | 
+            aws ecs update-service --force-new-deployment --service GRID2-keycloak --cluster GRID2-PROD
