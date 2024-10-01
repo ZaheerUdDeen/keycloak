@@ -125,7 +125,7 @@ deploy-beta:
             - beta-ci
     script:
         # Update the deployment with the new image and wait for rollout to finish
-        - kubectl set image deployment/keycloak=registry.globalrescue.com/gr/grid2/keycloak/beta:latest -n grid-beta
+        - kubectl set image deployment/keycloak keycloak=registry.globalrescue.com/gr/grid2/keycloak/beta:latest -n grid-beta
         - kubectl rollout status deployment/keycloak -n grid-beta
 
 deploy-qa-auto:
