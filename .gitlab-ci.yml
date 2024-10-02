@@ -11,6 +11,12 @@ stages:
     # BETA
     - build-beta
     - deploy-beta
+    # UAT
+    - build-uat
+    - deploy-uat
+    # PROD
+    - build-prod
+    - deploy-prod
 
 build-dev:
     stage: build-dev
