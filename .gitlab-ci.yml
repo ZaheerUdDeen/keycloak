@@ -46,6 +46,20 @@ build-qa:
             docker build -t registry.globalrescue.com/gr/grid2/keycloak/idp:qa .
             docker push registry.globalrescue.com/gr/grid2/keycloak/idp:qa
 
+build-stg:
+    stage: build-stg
+    tags:
+        - backend-runner-np
+    only:
+        refs:
+            - stg-ci
+
+    script:
+        - |
+            docker login registry.globalrescue.com -u $DOCKER_REGISTRY_USER -p $DOCKER_REGISTRY_PASSWORD
+            docker build -t registry.globalrescue.com/gr/grid2/keycloak/idp:qa .
+            docker push registry.globalrescue.com/gr/grid2/keycloak/idp:qa
+
 build-beta:
     stage: build-beta
     tags:
@@ -59,19 +73,35 @@ build-beta:
         - docker build -t registry.globalrescue.com/gr/grid2/keycloak/beta:latest .
         - docker push registry.globalrescue.com/gr/grid2/keycloak/beta:latest
 
-build-qa-auto:
-    stage: build-qa-auto
+build-uat:
+    stage: build-uat
     tags:
-        - backend-runner-np
+        - grid2-uat
     only:
         refs:
-            - stg-ci
+            - uat-ci
 
     script:
         - |
-            docker login registry.globalrescue.com -u $DOCKER_REGISTRY_USER -p $DOCKER_REGISTRY_PASSWORD
-            docker build -t registry.globalrescue.com/gr/grid2/keycloak/idp:stg .
-            docker push registry.globalrescue.com/gr/grid2/keycloak/idp:stg
+            aws ecr get-login-password --region us-east-2 | docker login --username AWS --password-stdin 687144405948.dkr.ecr.us-east-2.amazonaws.com
+            docker build -t stg-keycloak .
+            docker tag prod-keycloak:latest 687144405948.dkr.ecr.us-east-2.amazonaws.com/stg-keycloak:latest
+            docker push 687144405948.dkr.ecr.us-east-2.amazonaws.com/stg-keycloak:latest
+
+build-prod:
+    stage: build-prod
+    tags:
+        - grid2-prod
+    only:
+        refs:
+            - prod
+
+    script:
+        - |
+            aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 687144405948.dkr.ecr.us-east-1.amazonaws.com
+            docker build -t prod-keycloak .
+            docker tag prod-keycloak:latest 687144405948.dkr.ecr.us-east-1.amazonaws.com/prod-keycloak:latest
+            docker push 687144405948.dkr.ecr.us-east-1.amazonaws.com/prod-keycloak:latest
 
 deploy-dev:
     stage: deploy-dev
@@ -103,29 +133,9 @@ deploy-qa:
             ssh root@10.20.3.251 docker pull registry.globalrescue.com/gr/grid2/keycloak/idp:qa
             ssh root@10.20.3.251 docker-compose -f ~root/data/keycloak/idp-docker-compose.yml up -d
 
-<<<<<<< HEAD
-deploy-beta:
-    stage: deploy-beta
-    needs: ["build-beta"]
-    when: on_success
-    tags:
-        - backend-runner-np
-    only:
-        refs:
-            - beta-ci
-    script:
-        # Update the deployment with the new image and wait for rollout to finish
-        - kubectl set image deployment/keycloak keycloak=registry.globalrescue.com/gr/grid2/keycloak/beta:latest -n grid-beta
-        - kubectl rollout status deployment/keycloak -n grid-beta
-
-deploy-qa-auto:
-    stage: deploy-qa-auto
-    needs: ["build-qa-auto"]
-=======
 deploy-stg:
     stage: deploy-stg
     needs: ["build-stg"]
->>>>>>> b5061a09ab3af9b84309d6ddfc737796fdb8fdbf
     when: on_success
     tags:
         - backend-runner-np
@@ -135,10 +145,6 @@ deploy-stg:
 
     script:
         - |
-<<<<<<< HEAD
-            ssh root@10.22.3.251 docker pull registry.globalrescue.com:4567/gr/grid2/keycloak/idp:qa-auto
-            ssh root@10.22.3.251 docker-compose -f ~root/data/keycloak/idp-docker-compose.yml up -d
-=======
             ssh root@10.20.4.251 docker pull registry.globalrescue.com/gr/grid2/keycloak/idp:stg
             ssh root@10.20.4.251 docker-compose -f ~root/data/keycloak/idp-docker-compose.yml up -d
 
@@ -155,24 +161,12 @@ deploy-beta:
         # Update the deployment with the new image and wait for rollout to finish
         - kubectl set image deployment/keycloak keycloak=registry.globalrescue.com/gr/grid2/keycloak/beta:latest -n grid-beta
         - kubectl rollout status deployment/keycloak -n grid-beta
->>>>>>> b5061a09ab3af9b84309d6ddfc737796fdb8fdbf
 
 deploy-uat:
     stage: deploy-uat
     needs: ["build-uat"]
     when: on_success
     tags:
-<<<<<<< HEAD
-        - tomcat-runner
-    only:
-        refs:
-            - uat2
-
-    script:
-        - |
-            ssh root@10.22.5.252 docker pull registry.globalrescue.com:4567/gr/grid2/keycloak/idp:uat
-            ssh root@10.22.5.252 docker-compose -f ~root/data/keycloak/idp-docker-compose.yml up -d
-=======
         - grid2-uat
     only:
         refs:
@@ -194,4 +188,3 @@ deploy-prod:
     script:
         - |
             aws ecs update-service --force-new-deployment --service GRID2-keycloak --cluster GRID2-PROD
->>>>>>> b5061a09ab3af9b84309d6ddfc737796fdb8fdbf
