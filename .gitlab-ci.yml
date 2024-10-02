@@ -18,10 +18,10 @@ stages:
 build-dev:
     stage: build-dev
     tags:
-        - tomcat-runner
+        - backend-runner-np
     only:
         refs:
-            - dev2
+            - dev-ci
 
     script:
         - |
@@ -32,10 +32,10 @@ build-dev:
 build-qa:
     stage: build-qa
     tags:
-        - tomcat-runner
+        - backend-runner-np
     only:
         refs:
-            - qa2
+            - qa-ci
 
     script:
         - |
@@ -46,7 +46,7 @@ build-qa:
 build-qa-auto:
     stage: build-qa-auto
     tags:
-        - tomcat-runner
+        - backend-runner-np
     only:
         refs:
             - qa-auto
@@ -60,10 +60,10 @@ build-qa-auto:
 build-uat:
     stage: build-uat
     tags:
-        - tomcat-runner
+        - backend-runner-np
     only:
         refs:
-            - uat2
+            - uat-ci
 
     script:
         - |
@@ -74,7 +74,7 @@ build-uat:
 build-beta:
     stage: build-beta
     tags:
-        - tomcat-runner
+        - backend-runner-np
     only:
         refs:
             - beta
@@ -90,10 +90,10 @@ deploy-dev:
     needs: ["build-dev"]
     when: on_success
     tags:
-        - tomcat-runner
+        - backend-runner-np
     only:
         refs:
-            - dev2
+            - dev-ci
 
     script:
         - |
@@ -105,10 +105,10 @@ deploy-qa:
     needs: ["build-qa"]
     when: on_success
     tags:
-        - tomcat-runner
+        - backend-runner-np
     only:
         refs:
-            - qa2
+            - qa-ci
 
     script:
         - |
@@ -120,7 +120,7 @@ deploy-qa-auto:
     needs: ["build-qa-auto"]
     when: on_success
     tags:
-        - tomcat-runner
+        - backend-runner-np
     only:
         refs:
             - qa-auto
@@ -135,10 +135,10 @@ deploy-uat:
     needs: ["build-uat"]
     when: on_success
     tags:
-        - tomcat-runner
+        - backend-runner-np
     only:
         refs:
-            - uat2
+            - uat-ci
 
     script:
         - |
@@ -150,7 +150,7 @@ deploy-beta:
     needs: ["build-beta"]
     when: on_success
     tags:
-        - tomcat-runner
+        - backend-runner-np
     only:
         refs:
             - beta
