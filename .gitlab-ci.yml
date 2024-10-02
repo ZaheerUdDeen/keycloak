@@ -5,12 +5,9 @@ stages:
     # QA
     - build-qa
     - deploy-qa
-    # QA-AUTO
-    - build-qa-auto
-    - deploy-qa-auto
-    # UAT
-    - build-uat
-    - deploy-uat
+    # STG
+    - build-stg
+    - deploy-stg
     # BETA
     - build-beta
     - deploy-beta
@@ -25,9 +22,9 @@ build-dev:
 
     script:
         - |
-            docker login registry.globalrescue.com:4567 -u $DOCKER_REGISTRY_USER -p $DOCKER_REGISTRY_PASSWORD
-            docker build -t registry.globalrescue.com:4567/gr/grid2/keycloak/idp:dev .
-            docker push registry.globalrescue.com:4567/gr/grid2/keycloak/idp:dev
+            docker login registry.globalrescue.com -u $DOCKER_REGISTRY_USER -p $DOCKER_REGISTRY_PASSWORD
+            docker build -t registry.globalrescue.com/gr/grid2/keycloak/idp:dev .
+            docker push registry.globalrescue.com/gr/grid2/keycloak/idp:dev
 
 build-qa:
     stage: build-qa
@@ -39,37 +36,23 @@ build-qa:
 
     script:
         - |
-            docker login registry.globalrescue.com:4567 -u $DOCKER_REGISTRY_USER -p $DOCKER_REGISTRY_PASSWORD
-            docker build -t registry.globalrescue.com:4567/gr/grid2/keycloak/idp:qa .
-            docker push registry.globalrescue.com:4567/gr/grid2/keycloak/idp:qa
+            docker login registry.globalrescue.com -u $DOCKER_REGISTRY_USER -p $DOCKER_REGISTRY_PASSWORD
+            docker build -t registry.globalrescue.com/gr/grid2/keycloak/idp:qa .
+            docker push registry.globalrescue.com/gr/grid2/keycloak/idp:qa
 
-build-qa-auto:
-    stage: build-qa-auto
+build-stg:
+    stage: build-stg
     tags:
         - backend-runner-np
     only:
         refs:
-            - qa-auto
+            - stg-ci
 
     script:
         - |
-            docker login registry.globalrescue.com:4567 -u $DOCKER_REGISTRY_USER -p $DOCKER_REGISTRY_PASSWORD
-            docker build -t registry.globalrescue.com:4567/gr/grid2/keycloak/idp:qa-auto .
-            docker push registry.globalrescue.com:4567/gr/grid2/keycloak/idp:qa-auto
-
-build-uat:
-    stage: build-uat
-    tags:
-        - backend-runner-np
-    only:
-        refs:
-            - uat-ci
-
-    script:
-        - |
-            docker login registry.globalrescue.com:4567 -u $DOCKER_REGISTRY_USER -p $DOCKER_REGISTRY_PASSWORD
-            docker build -t registry.globalrescue.com:4567/gr/grid2/keycloak/idp:uat .
-            docker push registry.globalrescue.com:4567/gr/grid2/keycloak/idp:uat
+            docker login registry.globalrescue.com -u $DOCKER_REGISTRY_USER -p $DOCKER_REGISTRY_PASSWORD
+            docker build -t registry.globalrescue.com/gr/grid2/keycloak/idp:qa .
+            docker push registry.globalrescue.com/gr/grid2/keycloak/idp:qa
 
 build-beta:
     stage: build-beta
@@ -77,13 +60,12 @@ build-beta:
         - backend-runner-np
     only:
         refs:
-            - beta
-
+            - beta-ci
     script:
-        - |
-            docker login registry.globalrescue.com:4567 -u $DOCKER_REGISTRY_USER -p $DOCKER_REGISTRY_PASSWORD
-            docker build -t registry.globalrescue.com:4567/gr/grid2/keycloak/idp:beta .
-            docker push registry.globalrescue.com:4567/gr/grid2/keycloak/idp:beta
+        # IMAGE BUILDING AND PUSHING
+        - docker login registry.globalrescue.com -u $DOCKER_REGISTRY_USER -p $DOCKER_REGISTRY_PASSWORD
+        - docker build -t registry.globalrescue.com/gr/grid2/keycloak/beta:latest .
+        - docker push registry.globalrescue.com/gr/grid2/keycloak/beta:latest
 
 deploy-dev:
     stage: deploy-dev
@@ -97,8 +79,8 @@ deploy-dev:
 
     script:
         - |
-            ssh root@10.22.2.252 docker pull registry.globalrescue.com:4567/gr/grid2/keycloak/idp:dev
-            ssh root@10.22.2.252 docker-compose -f ~root/data/keycloak/idp-docker-compose.yml up -d
+            ssh root@10.4.1.51 docker pull registry.globalrescue.com/gr/grid2/keycloak/idp:dev
+            ssh root@10.4.1.51 docker-compose -f ~root/data/keycloak/idp-docker-compose.yml up -d
 
 deploy-qa:
     stage: deploy-qa
@@ -112,23 +94,37 @@ deploy-qa:
 
     script:
         - |
-            ssh root@10.22.3.252 docker pull registry.globalrescue.com:4567/gr/grid2/keycloak/idp:qa
-            ssh root@10.22.3.252 docker-compose -f ~root/data/keycloak/idp-docker-compose.yml up -d
+            ssh root@10.20.3.251 docker pull registry.globalrescue.com/gr/grid2/keycloak/idp:qa
+            ssh root@10.20.3.251 docker-compose -f ~root/data/keycloak/idp-docker-compose.yml up -d
 
-deploy-qa-auto:
-    stage: deploy-qa-auto
-    needs: ["build-qa-auto"]
+deploy-stg:
+    stage: deploy-stg
+    needs: ["build-stg"]
     when: on_success
     tags:
         - backend-runner-np
     only:
         refs:
-            - qa-auto
+            - stg-ci
 
     script:
         - |
-            ssh root@10.22.3.251 docker pull registry.globalrescue.com:4567/gr/grid2/keycloak/idp:qa-auto
-            ssh root@10.22.3.251 docker-compose -f ~root/data/keycloak/idp-docker-compose.yml up -d
+            ssh root@10.20.4.251 docker pull registry.globalrescue.com/gr/grid2/keycloak/idp:stg
+            ssh root@10.20.4.251 docker-compose -f ~root/data/keycloak/idp-docker-compose.yml up -d
+
+deploy-beta:
+    stage: deploy-beta
+    needs: ["build-beta"]
+    when: on_success
+    tags:
+        - backend-runner-np
+    only:
+        refs:
+            - beta-ci
+    script:
+        # Update the deployment with the new image and wait for rollout to finish
+        - kubectl set image deployment/keycloak keycloak=registry.globalrescue.com/gr/grid2/keycloak/beta:latest -n grid-beta
+        - kubectl rollout status deployment/keycloak -n grid-beta
 
 deploy-uat:
     stage: deploy-uat
@@ -142,20 +138,5 @@ deploy-uat:
 
     script:
         - |
-            ssh root@10.22.5.252 docker pull registry.globalrescue.com:4567/gr/grid2/keycloak/idp:uat
+            ssh root@10.22.5.252 docker pull registry.globalrescue.com/gr/grid2/keycloak/idp:uat
             ssh root@10.22.5.252 docker-compose -f ~root/data/keycloak/idp-docker-compose.yml up -d
-
-deploy-beta:
-    stage: deploy-beta
-    needs: ["build-beta"]
-    when: on_success
-    tags:
-        - backend-runner-np
-    only:
-        refs:
-            - beta
-
-    script:
-        - |
-            ssh root@10.22.6.252 docker pull registry.globalrescue.com:4567/gr/grid2/keycloak/idp:beta
-            ssh root@10.22.6.252 docker-compose -f ~root/data/keycloak/idp-docker-compose.yml up -d
