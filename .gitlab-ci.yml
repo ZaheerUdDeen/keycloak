@@ -57,8 +57,8 @@ build-stg:
     script:
         - |
             docker login registry.globalrescue.com -u $DOCKER_REGISTRY_USER -p $DOCKER_REGISTRY_PASSWORD
-            docker build -t registry.globalrescue.com/gr/grid2/keycloak/idp:qa .
-            docker push registry.globalrescue.com/gr/grid2/keycloak/idp:qa
+            docker build -t registry.globalrescue.com/gr/grid2/keycloak/idp:stg .
+            docker push registry.globalrescue.com/gr/grid2/keycloak/idp:stg
 
 build-beta:
     stage: build-beta
@@ -85,7 +85,7 @@ build-uat:
         - |
             aws ecr get-login-password --region us-east-2 | docker login --username AWS --password-stdin 687144405948.dkr.ecr.us-east-2.amazonaws.com
             docker build -t stg-keycloak .
-            docker tag prod-keycloak:latest 687144405948.dkr.ecr.us-east-2.amazonaws.com/stg-keycloak:latest
+            docker tag stg-keycloak:latest 687144405948.dkr.ecr.us-east-2.amazonaws.com/stg-keycloak:latest
             docker push 687144405948.dkr.ecr.us-east-2.amazonaws.com/stg-keycloak:latest
 
 build-prod:
