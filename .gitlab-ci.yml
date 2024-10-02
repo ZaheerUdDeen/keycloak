@@ -125,18 +125,3 @@ deploy-beta:
         # Update the deployment with the new image and wait for rollout to finish
         - kubectl set image deployment/keycloak keycloak=registry.globalrescue.com/gr/grid2/keycloak/beta:latest -n grid-beta
         - kubectl rollout status deployment/keycloak -n grid-beta
-
-deploy-uat:
-    stage: deploy-uat
-    needs: ["build-uat"]
-    when: on_success
-    tags:
-        - backend-runner-np
-    only:
-        refs:
-            - uat-ci
-
-    script:
-        - |
-            ssh root@10.22.5.252 docker pull registry.globalrescue.com/gr/grid2/keycloak/idp:uat
-            ssh root@10.22.5.252 docker-compose -f ~root/data/keycloak/idp-docker-compose.yml up -d
