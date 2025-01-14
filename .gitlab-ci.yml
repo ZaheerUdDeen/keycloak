@@ -184,7 +184,7 @@ deploy-prod:
     only:
         refs:
             - prod
-
-    script:
-        - |
+            
+    script: 
+        - | 
             aws ecs update-service --force-new-deployment --service GRID2-keycloak --cluster GRID2-PROD
