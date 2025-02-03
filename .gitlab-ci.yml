@@ -68,7 +68,6 @@ build-beta:
         refs:
             - beta-ci
     script:
-        # IMAGE BUILDING AND PUSHING
         - docker login registry.globalrescue.com -u $DOCKER_REGISTRY_USER -p $DOCKER_REGISTRY_PASSWORD
         - docker build -t registry.globalrescue.com/gr/grid2/keycloak/beta:latest .
         - docker push registry.globalrescue.com/gr/grid2/keycloak/beta:latest
@@ -158,9 +157,8 @@ deploy-beta:
         refs:
             - beta-ci
     script:
-        # Update the deployment with the new image and wait for rollout to finish
         - kubectl set image deployment/keycloak keycloak=registry.globalrescue.com/gr/grid2/keycloak/beta:latest -n grid-beta
-        - kubectl rollout status deployment/keycloak -n grid-beta
+        - kubectl rollout restart deployment/keycloak -n grid-beta
 
 deploy-uat:
     stage: deploy-uat
@@ -184,7 +182,7 @@ deploy-prod:
     only:
         refs:
             - prod
-            
-    script: 
-        - | 
+
+    script:
+        - |
             aws ecs update-service --force-new-deployment --service GRID2-keycloak --cluster GRID2-PROD
