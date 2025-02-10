@@ -173,7 +173,7 @@ deploy-uat:
             - uat-ci
     script:
         - |
-            aws ecs update-service --force-new-deployment --service GRID2-keycloak --cluster GRID2-STG
+            aws ecs update-service --force-new-deployment --service GRID-keycloak --cluster GRID-UAT
 
 deploy-prod:
     stage: deploy-prod
@@ -187,4 +187,4 @@ deploy-prod:
             
     script: 
         - | 
-            aws ecs update-service --force-new-deployment --service GRID2-keycloak --cluster GRID2-PROD
+            aws ecs update-service --force-new-deployment --service GRID-keycloak --cluster GRID-PROD
