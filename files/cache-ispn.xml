@@ -5,7 +5,12 @@
     xmlns="urn:infinispan:config:15.0">
 
     <cache-container name="keycloak">
-        <transport lock-timeout="60000"/>
+        <transport lock-timeout="60000">
+            <properties>
+                <property name="bind_addr">${JGROUPS_BIND_ADDR:$(hostname -i)}</property>
+                <property name="external_addr">${JGROUPS_EXTERNAL_ADDR:$(hostname -i)}</property>
+            </properties>
+        </transport>
 
         <local-cache name="realms">
             <encoding>
@@ -22,31 +27,6 @@
             </encoding>
             <memory max-count="10000"/>
         </local-cache>
-
-        <!-- Redis-Based Persistent Cache for Sessions -->
-        <distributed-cache name="sessions" owners="2">
-            <persistence passivation="false">
-                <redis-store>
-                    <connection host="${DB_HOST}" port="${REDIS_PORT}" password="${DB_PASSWORD}"/>
-                </redis-store>
-            </persistence>
-        </distributed-cache>
-
-        <distributed-cache name="authenticationSessions" owners="2">
-            <persistence passivation="false">
-                <redis-store>
-                    <connection host="${REDIS_HOST}" port="${REDIS_PORT}" password="${REDIS_PASSWORD}"/>
-                </redis-store>
-            </persistence>
-        </distributed-cache>
-
-        <distributed-cache name="clientSessions" owners="2">
-            <persistence passivation="false">
-                <redis-store>
-                    <connection host="${REDIS_HOST}" port="${REDIS_PORT}" password="${REDIS_PASSWORD}"/>
-                </redis-store>
-            </persistence>
-        </distributed-cache>
 
         <local-cache name="authorization">
             <encoding>
