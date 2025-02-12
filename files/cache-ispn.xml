@@ -6,48 +6,54 @@
 
     <cache-container name="keycloak">
         <transport lock-timeout="60000">
+            <stack>kubernetes</stack>
             <properties>
-                <property name="bind_addr">${JGROUPS_BIND_ADDR:$(hostname -i)}</property>
+                <property name="jgroups.discovery.protocol">kubernetes.KUBE_PING</property>
+                <property name="bind_addr">${JGROUPS_BIND_ADDR:0.0.0.0}</property>
                 <property name="external_addr">${JGROUPS_EXTERNAL_ADDR:$(hostname -i)}</property>
+                <property name="kubernetes.namespace">${KUBERNETES_NAMESPACE}</property>
+                <property name="kubernetes.service_name">${KUBERNETES_SERVICE_NAME}</property>
+                <property name="kubernetes.labels">app=keycloak</property>
+                <property name="kubernetes.dns_query">keycloak-headless.${KUBERNETES_NAMESPACE}.svc.cluster.local</property>
             </properties>
         </transport>
 
-        <local-cache name="realms">
+        <distributed-cache name="realms" owners="2">
             <encoding>
                 <key media-type="application/x-java-object"/>
                 <value media-type="application/x-java-object"/>
             </encoding>
             <memory max-count="10000"/>
-        </local-cache>
+        </distributed-cache>
 
-        <local-cache name="users">
+        <distributed-cache name="users" owners="2">
             <encoding>
                 <key media-type="application/x-java-object"/>
                 <value media-type="application/x-java-object"/>
             </encoding>
             <memory max-count="10000"/>
-        </local-cache>
+        </distributed-cache>
 
-        <local-cache name="authorization">
+        <distributed-cache name="authorization" owners="2">
             <encoding>
                 <key media-type="application/x-java-object"/>
                 <value media-type="application/x-java-object"/>
             </encoding>
             <memory max-count="10000"/>
-        </local-cache>
+        </distributed-cache>
 
         <replicated-cache name="work">
             <expiration lifespan="-1"/>
         </replicated-cache>
 
-        <local-cache name="keys">
+        <distributed-cache name="keys" owners="2">
             <encoding>
                 <key media-type="application/x-java-object"/>
                 <value media-type="application/x-java-object"/>
             </encoding>
             <expiration max-idle="3600000"/>
             <memory max-count="1000"/>
-        </local-cache>
+        </distributed-cache>
 
         <distributed-cache name="actionTokens" owners="2">
             <encoding>
