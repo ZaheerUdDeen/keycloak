@@ -1,0 +1,15 @@
+<infinispan>
+    <cache-container name="keycloak">
+        <local-cache name="sessions">
+            <persistence>
+                <string-keyed-jdbc-store shared="true">
+                    <data-source jndi-url="java:jboss/datasources/Keycloak"/>
+                    <table name="KEYCLOAK_SESSIONS">
+                        <id type="VARCHAR(255)"/>
+                        <data type="BLOB"/>
+                    </table>
+                </string-keyed-jdbc-store>
+            </persistence>
+        </local-cache>
+    </cache-container>
+</infinispan>
