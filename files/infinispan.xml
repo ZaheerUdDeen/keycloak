@@ -1,10 +1,16 @@
 <infinispan>
-    <cache-container name="keycloak">
-        <replicated-cache name="sessions">
-            <persistence>
-                <none />
-            </persistence>
-            <mode>SYNC</mode>
-        </replicated-cache>
-    </cache-container>
+  <cache-container name="keycloak">
+    <local-cache name="sessions">
+      <persistence>
+        <string-keyed-jdbc-store shared="true">
+          <data-source jndi-url="java:jboss/datasources/Keycloak"/>
+          <table name="KEYCLOAK_SESSIONS">
+            <id type="VARCHAR(255)"/>
+            <data type="BLOB"/>
+          </table>
+        </string-keyed-jdbc-store>
+      </persistence>
+      <replication cluster="true" mode="SYNC"/> <!-- Enable clustering and synchronization -->
+    </local-cache>
+  </cache-container>
 </infinispan>
