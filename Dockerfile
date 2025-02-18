@@ -7,4 +7,5 @@ tar xvf /tmp/keycloak-25.0.6.tar.gz -C /opt/ && ln -s /opt/keycloak-25.0.6/ /opt
 COPY ["files/keycloak.conf", "files/infinispan.xml", "/opt/keycloak/conf/"]
 ADD files/providers/ /opt/keycloak/providers/
 RUN dnf clean all && rm -rf /var/tmp/ /tmp/* /var/cache/dnf/*
-ENTRYPOINT ["/opt/keycloak/bin/kc.sh", "start", "--http-port=8080", "--config-file=/path/to/keycloak.conf"]
+ENV KEYCLOAK_CONF=/opt/keycloak/conf/keycloak.conf
+ENTRYPOINT ["/opt/keycloak/bin/kc.sh", "start", "--http-port=8080"]
