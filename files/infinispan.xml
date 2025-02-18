@@ -1,42 +1,55 @@
-<infinispan xmlns="urn:infinispan:config:12.0">
-  <cache-container name="keycloak" default-cache="sessions">
-    <!-- Distributed cache configuration for session synchronization -->
-    
-    <!-- Sessions Cache: Stores user sessions across pods -->
-    <distributed-cache name="sessions">
-      <persistence>
-        <!-- In-memory persistence, optional if you want data to be persisted to a DB -->
-        <string-keyed-file-store path="sessions" />
-      </persistence>
-      <replication cluster="true" mode="SYNC"/> <!-- Enable synchronization across pods -->
-      <expiration max-idle="3600000" lifespan="3600000"/> <!-- Optional, adjust lifespan -->
-    </distributed-cache>
+<infinispan>
+    <cache-container name="keycloak">
+        <!-- Local Cache for User Sessions -->
+        <local-cache name="sessions">
+            <persistence passivation="false">
+                <string-keyed-jdbc-store shared="true">
+                    <data-source jndi-url="java:jboss/datasources/KeycloakDS"/>
+                    <table name="KEYCLOAK_SESSIONS">
+                        <id type="VARCHAR(255)"/>
+                        <data type="BLOB"/>
+                    </table>
+                </string-keyed-jdbc-store>
+            </persistence>
+        </local-cache>
 
-    <!-- Client Sessions Cache: Stores client session data -->
-    <distributed-cache name="clientSessions">
-      <persistence>
-        <string-keyed-file-store path="clientSessions" />
-      </persistence>
-      <replication cluster="true" mode="SYNC"/>
-      <expiration max-idle="3600000" lifespan="3600000"/>
-    </distributed-cache>
+        <!-- Cache for offline sessions -->
+        <local-cache name="offlineSessions">
+            <persistence passivation="false">
+                <string-keyed-jdbc-store shared="true">
+                    <data-source jndi-url="java:jboss/datasources/KeycloakDS"/>
+                    <table name="KEYCLOAK_OFFLINE_SESSIONS">
+                        <id type="VARCHAR(255)"/>
+                        <data type="BLOB"/>
+                    </table>
+                </string-keyed-jdbc-store>
+            </persistence>
+        </local-cache>
 
-    <!-- Offline Sessions Cache: Stores offline sessions -->
-    <distributed-cache name="offlineSessions">
-      <persistence>
-        <string-keyed-file-store path="offlineSessions" />
-      </persistence>
-      <replication cluster="true" mode="SYNC"/>
-      <expiration max-idle="3600000" lifespan="3600000"/>
-    </distributed-cache>
+        <!-- Cache for authentication sessions -->
+        <local-cache name="authenticationSessions">
+            <persistence passivation="false">
+                <string-keyed-jdbc-store shared="true">
+                    <data-source jndi-url="java:jboss/datasources/KeycloakDS"/>
+                    <table name="KEYCLOAK_AUTH_SESSIONS">
+                        <id type="VARCHAR(255)"/>
+                        <data type="BLOB"/>
+                    </table>
+                </string-keyed-jdbc-store>
+            </persistence>
+        </local-cache>
 
-    <!-- Other caches can be added similarly: loginFailures, actionTokens, etc. -->
-    <distributed-cache name="loginFailures">
-      <expiration max-idle="600000" lifespan="1200000"/>
-    </distributed-cache>
-
-    <distributed-cache name="actionTokens">
-      <expiration max-idle="600000" lifespan="1200000"/>
-    </distributed-cache>
-  </cache-container>
+        <!-- Cache for login failures -->
+        <local-cache name="loginFailures">
+            <persistence passivation="false">
+                <string-keyed-jdbc-store shared="true">
+                    <data-source jndi-url="java:jboss/datasources/KeycloakDS"/>
+                    <table name="KEYCLOAK_LOGIN_FAILURES">
+                        <id type="VARCHAR(255)"/>
+                        <data type="BLOB"/>
+                    </table>
+                </string-keyed-jdbc-store>
+            </persistence>
+        </local-cache>
+    </cache-container>
 </infinispan>
