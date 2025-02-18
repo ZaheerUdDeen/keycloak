@@ -9,4 +9,4 @@ COPY files/infinispan.xml /opt/keycloak/conf/
 ADD files/providers/ /opt/keycloak/providers/
 RUN dnf clean all && rm -rf /var/tmp/ /tmp/* /var/cache/dnf/*
 ENV KEYCLOAK_CONF=/opt/keycloak/conf/keycloak.conf
-ENTRYPOINT ["/opt/keycloak/bin/kc.sh", "start", "--http-port=8080"]
+ENTRYPOINT ["/opt/keycloak/bin/kc.sh", "start-dev", "--http-port=8080"]
