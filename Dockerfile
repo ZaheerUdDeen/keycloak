@@ -8,5 +8,16 @@ COPY files/keycloak.conf /opt/keycloak/conf/
 COPY files/infinispan.xml /opt/keycloak/conf/
 ADD files/providers/ /opt/keycloak/providers/
 RUN dnf clean all && rm -rf /var/tmp/ /tmp/* /var/cache/dnf/*
+
 ENV KEYCLOAK_CONF=/opt/keycloak/conf/keycloak.conf
+
+# Add these lines for setting environment variables for logging
+ENV KEYCLOAK_LOG_LEVEL=DEBUG
+ENV KEYCLOAK_LOG_LEVEL_ORG_KEYCLOAK=DEBUG
+ENV KEYCLOAK_LOG_LEVEL_ORG_LIQUIBASE=DEBUG
+ENV KEYCLOAK_LOG_LEVEL_ORG_HIBERNATE_SQL=DEBUG
+ENV KEYCLOAK_LOG_LEVEL_ORG_KEYCLOAK_SESSIONS=DEBUG
+ENV KEYCLOAK_LOG_LEVEL_ORG_KEYCLOAK_EVENTS=DEBUG
+ENV KEYCLOAK_LOG_LEVEL_ORG_KEYCLOAK_AUTHENTICATION=DEBUG
+
 ENTRYPOINT ["/opt/keycloak/bin/kc.sh", "start-dev", "--http-port=8080"]
