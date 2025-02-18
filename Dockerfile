@@ -32,4 +32,4 @@ RUN chown -R 1001:1001 /opt/keycloak && chmod -R 755 /opt/keycloak
 RUN dnf clean all && rm -rf /var/tmp/ /tmp/* /var/cache/dnf/*
 
 # Entrypoint command
-ENTRYPOINT ["/opt/keycloak/bin/kc.sh", "start-dev", "--http-port=8080", "--cache-config-file=/opt/keycloak/conf/infinispan.xml"]
+ENTRYPOINT ["/opt/keycloak/bin/kc.sh", "start-dev", "--http-port=8080", "--cache-config-file=conf/infinispan.xml"]
