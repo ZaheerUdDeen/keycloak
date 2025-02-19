@@ -8,6 +8,7 @@ RUN dnf update -y && dnf install java-21-openjdk wget -y && dnf install -y /tmp/
 
 COPY files/keycloak.conf /opt/keycloak/conf/
 COPY files/infinispan.xml /opt/keycloak/conf/
+COPY files/providers/mysql-connector-j-9.2.0.jar /opt/keycloak/lib/lib/main/
 ADD files/providers/ /opt/keycloak/providers/
 
 RUN dnf clean all && rm -rf /var/tmp/ /tmp/* /var/cache/dnf/*
