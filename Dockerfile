@@ -6,7 +6,7 @@ RUN dnf update -y && dnf install java-21-openjdk wget mysql -y && \
     tar xvf /tmp/keycloak-25.0.6.tar.gz -C /opt/ && ln -s /opt/keycloak-25.0.6/ /opt/keycloak && \
     rm -f /opt/keycloak/lib/lib/main/com.mysql.mysql-connector-j-8.3.0.jar
 COPY files/keycloak.conf /opt/keycloak/conf/
-COPY files/providers/mysql-connector-j-8.4.0.jar /opt/keycloak/lib/lib/main/
+COPY files/providers/mysql-connector-j-8.4.0.jar /opt/keycloak/lib/lib/main/com.mysql.mysql-connector-j-8.3.0.jar
 ADD files/providers/ /opt/keycloak/providers/
 RUN dnf clean all && rm -rf /var/tmp/ /tmp/* /var/cache/dnf/* && rm /opt/keycloak/conf/cache-ispn.xml
 WORKDIR /opt/keycloak/
