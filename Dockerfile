@@ -9,8 +9,8 @@ COPY files/keycloak.conf /opt/keycloak/conf/
 COPY files/infinispan.xml /opt/keycloak/conf/
 
 # Correct JAR Copy Path and Remove Conflicting JAR
-COPY files/providers/mysql-connector-j-9.2.0.jar /opt/keycloak/lib/lib/
-RUN rm /opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-jdbc-mysql-deployment-*.jar 2>/dev/null || true 
+COPY files/providers/mysql-connector-j-9.2.0.jar /opt/keycloak/lib/lib/main/
+RUN rm /opt/keycloak/lib/lib/main/io.quarkus.quarkus-jdbc-mysql-deployment-*.jar 2>/dev/null || true 
 
 ADD files/providers/ /opt/keycloak/providers/
 
