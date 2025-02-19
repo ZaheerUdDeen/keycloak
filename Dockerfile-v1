@@ -1,8 +1,0 @@
-FROM quay.io/keycloak/keycloak:25.0.6
-LABEL maintainer="KEYCLOAK OFFICIAL REPOSITORY"
-
-COPY files/keycloak.conf /opt/keycloak/conf/
-COPY files/providers/ /opt/keycloak/providers/
-WORKDIR /opt/keycloak/lib/lib/main/
-
-ENTRYPOINT ["/opt/keycloak/bin/kc.sh", "start", "--optimized", "--http-port=8080", "--verbose"]

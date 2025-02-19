@@ -69,7 +69,7 @@ build-beta:
             - beta-ci
     script:
         - docker login registry.globalrescue.com -u $DOCKER_REGISTRY_USER -p $DOCKER_REGISTRY_PASSWORD
-        - docker build -f Dockerfile-v1 -t registry.globalrescue.com/gr/grid2/keycloak/beta:latest .
+        - docker build -f Dockerfile -t registry.globalrescue.com/gr/grid2/keycloak/beta:latest .
         - docker push registry.globalrescue.com/gr/grid2/keycloak/beta:latest
 
 build-uat:
