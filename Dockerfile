@@ -5,10 +5,10 @@ RUN dnf update -y && dnf install java-21-openjdk telnet net-tools vim iputils ba
     wget https://github.com/keycloak/keycloak/releases/download/25.0.6/keycloak-25.0.6.tar.gz -P /tmp && \
     tar xvf /tmp/keycloak-25.0.6.tar.gz -C /opt/ && ln -s /opt/keycloak-25.0.6/ /opt/keycloak
 
-# Download MySQL Connector/J (adjust version if needed)
-RUN wget https://dev.mysql.com/get/Downloads/Connector-J/mysql-connector-j-8.0.33.tar.gz -P /tmp && \
-    tar xvf /tmp/mysql-connector-j-8.0.33.tar.gz -C /opt/ && \
-    cp /opt/mysql-connector-j-8.0.33/mysql-connector-j-8.0.33.jar /opt/keycloak/lib/
+# Install MySQL Connector/J using RPM (adjust version if needed)
+RUN wget https://dev.mysql.com/get/Downloads/Connector-J/mysql-connector-j-8.0.33-1.el9.noarch.rpm -P /tmp && \
+    dnf install -y /tmp/mysql-connector-j-8.0.33-1.el9.noarch.rpm && \
+    rm /tmp/mysql-connector-j-8.0.33-1.el9.noarch.rpm  # Clean up RPM after install
 
 COPY files/keycloak.conf /opt/keycloak/conf/
 COPY files/infinispan.xml /opt/keycloak/conf/
