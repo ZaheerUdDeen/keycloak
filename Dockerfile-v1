@@ -3,9 +3,6 @@ LABEL maintainer="KEYCLOAK OFFICIAL REPOSITORY"
 
 COPY files/keycloak.conf /opt/keycloak/conf/
 COPY files/providers/ /opt/keycloak/providers/
-COPY files/providers/mysql-connector-j-9.2.0.jar /opt/keycloak/lib/
-RUN rm /opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-jdbc-mysql-*.jar 2>/dev/null || true
-
 
 # Set environment variables (if any)
 ENV KEYCLOAK_LOG_LEVEL=DEBUG
@@ -15,5 +12,5 @@ ENV KEYCLOAK_LOG_LEVEL_ORG_HIBERNATE_SQL=DEBUG
 ENV KEYCLOAK_LOG_LEVEL_ORG_KEYCLOAK_SESSIONS=DEBUG
 ENV KEYCLOAK_LOG_LEVEL_ORG_KEYCLOAK_EVENTS=DEBUG
 ENV KEYCLOAK_LOG_LEVEL_ORG_KEYCLOAK_AUTHENTICATION=DEBUG
-
-ENTRYPOINT ["/opt/keycloak/bin/kc.sh", "start", "--optimized", "--http-port=8080", "--verbose"]
+ENTRYPOINT ["/opt/keycloak/bin/kc.sh", "build"]
+# ENTRYPOINT ["/opt/keycloak/bin/kc.sh", "start", "--optimized", "--http-port=8080", "--verbose"]
