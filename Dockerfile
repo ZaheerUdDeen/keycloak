@@ -1,4 +1,4 @@
-FROM quay.io/centos/centos:stream9
+FROM redhat/ubi9:latest
 LABEL name="Sohail Meer<smeer@globalrescue.com>"
 
 RUN dnf update -y && dnf install java-21-openjdk telnet net-tools vim iputils bash wget -y && \
