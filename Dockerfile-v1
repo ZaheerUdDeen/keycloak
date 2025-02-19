@@ -3,7 +3,7 @@ LABEL maintainer="KEYCLOAK OFFICIAL REPOSITORY"
 
 COPY keycloak.conf /opt/keycloak/conf/
 COPY providers /opt/keycloak/providers/
-COPY mysql-connector-j-9.2.0.jar /opt/keycloak/lib/
+COPY files/packages/mysql-connector-j-9.2.0.jar /opt/keycloak/lib/
 RUN rm /opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-jdbc-mysql-*.jar 2>/dev/null || true
 
 # Set environment variables (if any)
