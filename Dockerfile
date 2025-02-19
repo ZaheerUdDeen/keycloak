@@ -8,7 +8,7 @@ RUN dnf update -y && dnf install java-21-openjdk wget mysql -y && \
 COPY files/keycloak.conf /opt/keycloak/conf/
 COPY files/providers/mysql-connector-j-8.4.0.jar /opt/keycloak/lib/lib/main/com.mysql.mysql-connector-j-8.3.0.jar
 ADD files/providers/ /opt/keycloak/providers/
-RUN dnf clean all && rm -rf /var/tmp/ /tmp/* /var/cache/dnf/*
+RUN dnf clean all && rm -rf /var/tmp/ /tmp/* /var/cache/dnf/* && rm /opt/keycloak/conf/cache-ispn.xml
 WORKDIR /opt/keycloak/
 
 ENTRYPOINT ["/opt/keycloak/bin/kc.sh", "start", "--http-port=8080", "--verbose"]
