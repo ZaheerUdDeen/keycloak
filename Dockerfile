@@ -1,4 +1,4 @@
-FROM registry.redhat.io/ubi9/ubi:9.5 AS builder
+FROM redhat/ubi9:9.5
 LABEL name="Sohail Meer<smeer@globalrescue.com>"
 
 RUN dnf update -y && dnf install java-21-openjdk wget mysql -y && \
