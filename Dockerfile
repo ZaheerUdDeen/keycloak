@@ -1,14 +1,17 @@
 FROM redhat/ubi9:latest
 LABEL name="Sohail Meer<smeer@globalrescue.com>"
 
-
 RUN dnf update -y && dnf install java-21-openjdk wget -y && \
     wget https://github.com/keycloak/keycloak/releases/download/25.0.6/keycloak-25.0.6.tar.gz -P /tmp && \
     tar xvf /tmp/keycloak-25.0.6.tar.gz -C /opt/ && ln -s /opt/keycloak-25.0.6/ /opt/keycloak
 
 COPY files/keycloak.conf /opt/keycloak/conf/
 COPY files/infinispan.xml /opt/keycloak/conf/
-COPY files/providers/mysql-connector-j-9.2.0.jar /opt/keycloak/lib/lib/main/
+
+# Correct JAR Copy Path and Remove Conflicting JAR
+COPY files/providers/mysql-connector-j-9.2.0.jar /opt/keycloak/lib/lib/
+RUN rm /opt/keycloak/lib/lib/deployment/io.quarkus.quarkus-jdbc-mysql-deployment-*.jar 2>/dev/null || true 
+
 ADD files/providers/ /opt/keycloak/providers/
 
 RUN dnf clean all && rm -rf /var/tmp/ /tmp/* /var/cache/dnf/*
