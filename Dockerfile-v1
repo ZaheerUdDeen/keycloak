@@ -9,6 +9,7 @@ COPY files/providers/mysql-connector-j-9.2.0.jar /opt/keycloak/lib/lib/main/
 
 COPY files/keycloak.conf /opt/keycloak/conf/
 COPY files/providers/ /opt/keycloak/providers/
+WORKDIR /opt/keycloak/lib/lib/main/
 
 # Set environment variables (if any)
 ENV KEYCLOAK_LOG_LEVEL=DEBUG
