@@ -7,4 +7,4 @@ tar xvf /tmp/keycloak-25.0.6.tar.gz -C /opt/ && ln -s /opt/keycloak-25.0.6/ /opt
 COPY files/keycloak.conf /opt/keycloak/conf/
 ADD files/providers/ /opt/keycloak/providers/
 RUN dnf clean all && rm -rf /var/tmp/ /tmp/* /var/cache/dnf/*
-ENTRYPOINT ["/opt/keycloak/bin/kc.sh", "--optimized", "--http-port=8080"]
+ENTRYPOINT ["/opt/keycloak/bin/kc.sh", "start", "--optimized", "--http-port=8080"]
