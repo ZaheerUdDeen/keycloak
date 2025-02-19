@@ -10,7 +10,8 @@ COPY files/infinispan.xml /opt/keycloak/conf/
 
 # Correct JAR Copy Path and Remove Conflicting JAR
 COPY files/providers/mysql-connector-j-9.2.0.jar /opt/keycloak/lib/lib/main/
-RUN rm /opt/keycloak/lib/lib/main/io.quarkus.quarkus-jdbc-mysql-deployment-*.jar 2>/dev/null || true 
+RUN rm /opt/keycloak/lib/lib/main/com.mysql.mysql-connector-j-8.3.0.jar 2>/dev/null || true  # Remove other MySQL driver
+RUN rm /opt/keycloak/lib/lib/main/io.quarkus.quarkus-jdbc-mysql-3.8.5.jar 2>/dev/null || true # Remove Quarkus driver
 
 ADD files/providers/ /opt/keycloak/providers/
 
