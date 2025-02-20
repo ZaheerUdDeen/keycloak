@@ -11,4 +11,7 @@ RUN dnf clean all && rm -rf /var/tmp/ /tmp/* /var/cache/dnf/* && rm -f /opt/keyc
 
 WORKDIR /opt/keycloak/
 
-ENTRYPOINT ["/opt/keycloak/bin/kc.sh", "start", "--optimized", "--http-port=8080", "--verbose"]
+# 🔹 Perform the initial build step
+RUN /opt/keycloak/bin/kc.sh build
+
+ENTRYPOINT ["/opt/keycloak/bin/kc.sh", "start","--optimized", "--http-port=8080", "--verbose"]
