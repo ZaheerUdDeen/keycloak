@@ -6,7 +6,7 @@ RUN dnf update -y && dnf install java-21-openjdk wget mysql -y && \
     tar xvf /tmp/keycloak-25.0.6.tar.gz -C /opt/ && ln -s /opt/keycloak-25.0.6/ /opt/keycloak
 COPY files/keycloak.conf /opt/keycloak/conf/
 COPY files/infinispan.xml /opt/keycloak/conf/
-COPY files/build-system.properteis /opt/keycloak/lib/quarkus/
+COPY files/build-system.properties /opt/keycloak/lib/quarkus/
 ADD files/providers/ /opt/keycloak/providers/
 RUN dnf clean all && rm -rf /var/tmp/ /tmp/* /var/cache/dnf/* && rm /opt/keycloak/conf/cache-ispn.xml
 WORKDIR /opt/keycloak/
