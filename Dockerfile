@@ -10,11 +10,5 @@ COPY files/providers/mysql-connector-j-8.4.0.jar /opt/keycloak/lib/lib/main/com.
 ADD files/providers/ /opt/keycloak/providers/
 RUN dnf clean all && rm -rf /var/tmp/ /tmp/* /var/cache/dnf/* && rm /opt/keycloak/conf/cache-ispn.xml
 WORKDIR /opt/keycloak/
-ENV KC_DB=mysql
-ENV KC_DB_URL=jdbc:mysql://10.20.1.50:3306/keycloak?useSSL=false
-ENV KC_DB_USERNAME=gr
-ENV KC_DB_PASSWORD=gr
-ENV JAVA_OPTS_APPEND="-Dquarkus.datasource.jdbc.driver=com.mysql.cj.jdbc.Driver"
 
-
-ENTRYPOINT ["/opt/keycloak/bin/kc.sh", "start", "--optimized", "--http-port=8080", "--verbose"]
+ENTRYPOINT ["/opt/keycloak/bin/kc.sh", "start", "--http-port=8080", "--verbose"]
