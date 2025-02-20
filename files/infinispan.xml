@@ -1,0 +1,83 @@
+<infinispan>
+    <cache-container name="keycloak">
+        
+        <!-- User Sessions Cache -->
+        <distributed-cache name="sessions">
+            <persistence passivation="false">
+                <jdbc-store datasource="java:jboss/datasources/KeycloakDS">
+                    <table name="USER_SESSIONS">
+                        <id-column name="id" type="VARCHAR(255)"/>
+                        <data-column name="data" type="BLOB"/>
+                        <timestamp-column name="timestamp" type="BIGINT"/>
+                    </table>
+                </jdbc-store>
+            </persistence>
+        </distributed-cache>
+
+        <!-- Client Sessions Cache -->
+        <distributed-cache name="clientSessions">
+            <persistence passivation="false">
+                <jdbc-store datasource="java:jboss/datasources/KeycloakDS">
+                    <table name="CLIENT_SESSIONS">
+                        <id-column name="id" type="VARCHAR(255)"/>
+                        <data-column name="data" type="BLOB"/>
+                        <timestamp-column name="timestamp" type="BIGINT"/>
+                    </table>
+                </jdbc-store>
+            </persistence>
+        </distributed-cache>
+
+        <!-- Offline Sessions Cache -->
+        <distributed-cache name="offlineSessions">
+            <persistence passivation="false">
+                <jdbc-store datasource="java:jboss/datasources/KeycloakDS">
+                    <table name="OFFLINE_SESSIONS">
+                        <id-column name="id" type="VARCHAR(255)"/>
+                        <data-column name="data" type="BLOB"/>
+                        <timestamp-column name="timestamp" type="BIGINT"/>
+                    </table>
+                </jdbc-store>
+            </persistence>
+        </distributed-cache>
+
+        <!-- Authentication Sessions Cache -->
+        <distributed-cache name="authenticationSessions">
+            <persistence passivation="false">
+                <jdbc-store datasource="java:jboss/datasources/KeycloakDS">
+                    <table name="AUTHENTICATION_SESSIONS">
+                        <id-column name="id" type="VARCHAR(255)"/>
+                        <data-column name="data" type="BLOB"/>
+                        <timestamp-column name="timestamp" type="BIGINT"/>
+                    </table>
+                </jdbc-store>
+            </persistence>
+        </distributed-cache>
+
+        <!-- Action Tokens Cache -->
+        <distributed-cache name="actionTokens">
+            <persistence passivation="false">
+                <jdbc-store datasource="java:jboss/datasources/KeycloakDS">
+                    <table name="ACTION_TOKENS">
+                        <id-column name="id" type="VARCHAR(255)"/>
+                        <data-column name="data" type="BLOB"/>
+                        <timestamp-column name="timestamp" type="BIGINT"/>
+                    </table>
+                </jdbc-store>
+            </persistence>
+        </distributed-cache>
+
+        <!-- Login Failures Cache -->
+        <distributed-cache name="loginFailures">
+            <persistence passivation="false">
+                <jdbc-store datasource="java:jboss/datasources/KeycloakDS">
+                    <table name="LOGIN_FAILURES">
+                        <id-column name="id" type="VARCHAR(255)"/>
+                        <data-column name="data" type="BLOB"/>
+                        <timestamp-column name="timestamp" type="BIGINT"/>
+                    </table>
+                </jdbc-store>
+            </persistence>
+        </distributed-cache>
+
+    </cache-container>
+</infinispan>
