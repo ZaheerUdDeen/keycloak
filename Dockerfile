@@ -27,4 +27,4 @@ RUN dnf clean all && rm -rf /var/tmp/ /tmp/* /var/cache/dnf/* && /opt/keycloak/b
 
 WORKDIR /opt/keycloak/
 
-ENTRYPOINT ["/opt/keycloak/bin/kc.sh", "start", "--optimized", "--http-port=8080", "--management-http-port=8080", "--verbose"]
+ENTRYPOINT ["/opt/keycloak/bin/kc.sh", "start", "--optimized", "--http-port=8080", "--verbose"]
