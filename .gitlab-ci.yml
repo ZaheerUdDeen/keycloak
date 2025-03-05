@@ -57,8 +57,8 @@ build-stg:
     script:
         - |
             docker login registry.globalrescue.com -u $DOCKER_REGISTRY_USER -p $DOCKER_REGISTRY_PASSWORD
-            docker build -t registry.globalrescue.com/gr/grid2/keycloak/idp:qa .
-            docker push registry.globalrescue.com/gr/grid2/keycloak/idp:qa
+            docker build -t registry.globalrescue.com/gr/grid2/keycloak/idp:stg .
+            docker push registry.globalrescue.com/gr/grid2/keycloak/idp:stg
 
 build-beta:
     stage: build-beta
