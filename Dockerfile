@@ -16,7 +16,10 @@ LABEL name="Sohail Meer<smeer@globalrescue.com>"
 
 RUN dnf update -y && dnf install java-21-openjdk wget mariadb -y && \
     wget https://github.com/keycloak/keycloak/releases/download/26.1.2/keycloak-26.1.2.tar.gz -P /tmp && \
-    tar xvf /tmp/keycloak-26.1.2.tar.gz -C /opt/ && ln -s /opt/keycloak-26.1.2/ /opt/keycloak
+    tar xvf /tmp/keycloak-26.1.2.tar.gz -C /opt/ && ln -s /opt/keycloak-26.1.2/ /opt/keycloak && \
+    curl -o /opt/keycloak/lib/quarkus/quarkus-smallrye-health.jar \
+    https://repo1.maven.org/maven2/io/quarkus/quarkus-smallrye-health/3.2.0.Final/quarkus-smallrye-health-3.2.0.Final.jar
+
 
 # Copy configuration before building
 COPY files/keycloak.conf /opt/keycloak/conf/
