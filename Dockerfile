@@ -10,4 +10,4 @@ ADD files/providers/ /opt/keycloak/providers/
 RUN dnf clean all && rm -rf /var/tmp/ /tmp/* /var/cache/dnf/* && /opt/keycloak/bin/kc.sh build
 WORKDIR /opt/keycloak/
 
-ENTRYPOINT ["/opt/keycloak/bin/kc.sh", "start","--optimized", "--http-port=8080", "--log-level=DEBUG", "--verbose"]
+ENTRYPOINT ["/opt/keycloak/bin/kc.sh", "start","--optimized", "--http-port=8080", "--verbose"]
