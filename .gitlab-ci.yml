@@ -17,7 +17,7 @@ stages:
     # PROD
     - build-prod
     - deploy-prod
-    # PROD
+    # LAB
     - build-lab
     - deploy-lab
 
@@ -89,6 +89,21 @@ build-uat:
             docker build -t stg-keycloak .
             docker tag stg-keycloak:latest 687144405948.dkr.ecr.us-east-2.amazonaws.com/stg-keycloak:latest
             docker push 687144405948.dkr.ecr.us-east-2.amazonaws.com/stg-keycloak:latest
+
+build-prod:
+    stage: build-prod
+    tags:
+        - grid2-prod
+    only:
+        refs:
+            - prod
+
+    script:
+        - |
+            aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin 687144405948.dkr.ecr.us-east-1.amazonaws.com
+            docker build -t prod-keycloak .
+            docker tag prod-keycloak:latest 687144405948.dkr.ecr.us-east-1.amazonaws.com/prod-keycloak:latest
+            docker push 687144405948.dkr.ecr.us-east-1.amazonaws.com/prod-keycloak:latest
 
 build-lab:
     stage: build-lab
