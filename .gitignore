@@ -1,3 +1,4 @@
 ### YML FILE####
 *.yml
-Dockerfile
+idea/
+.vscode/settings.json
