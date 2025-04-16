@@ -17,6 +17,9 @@ stages:
     # PROD
     - build-prod
     - deploy-prod
+    # LAB
+    - build-lab
+    - deploy-lab
 
 build-dev:
     stage: build-dev
@@ -102,6 +105,20 @@ build-prod:
             docker tag prod-keycloak:latest 687144405948.dkr.ecr.us-east-1.amazonaws.com/prod-keycloak:latest
             docker push 687144405948.dkr.ecr.us-east-1.amazonaws.com/prod-keycloak:latest
 
+build-lab:
+    stage: build-lab
+    tags:
+        - grid2-lab
+    only:
+        refs:
+            - lab-ci
+    script:
+        - |
+            aws ecr get-login-password --region us-east-2 | docker login --username AWS --password-stdin 687144405948.dkr.ecr.us-east-2.amazonaws.com
+            docker build -t lab-keycloak .
+            docker tag lab-keycloak:latest 687144405948.dkr.ecr.us-east-2.amazonaws.com/lab-keycloak:latest
+            docker push 687144405948.dkr.ecr.us-east-2.amazonaws.com/lab-keycloak:latest
+
 deploy-dev:
     stage: deploy-dev
     needs: ["build-dev"]
@@ -185,3 +202,16 @@ deploy-prod:
     script:
         - |
             aws ecs update-service --force-new-deployment --service GRID-keycloak --cluster GRID-PROD
+
+deploy-lab:
+    stage: deploy-lab
+    needs: ["build-lab"]
+    when: on_success
+    tags:
+        - grid2-lab
+    only:
+        refs:
+            - lab-ci
+    script:
+        - |
+            aws ecs update-service --force-new-deployment --service GRID-keycloak --cluster GRID-LAB
